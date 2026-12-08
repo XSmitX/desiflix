@@ -7,3 +7,4 @@ thumbs
 .env*
 !.env.example
 repo-create-response.json
+tsconfig.tsbuildinfo
