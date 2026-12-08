@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+thumbs
+*.log
+.DS_Store
+.env*
+!.env.example
+repo-create-response.json
