@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
+/* Professional adult-site theme: pitch-black canvas, charcoal panels,
+   vivid orange primary + hot pink secondary — the high-contrast look the
+   big 18+ platforms use. */
 @theme inline {
-  --color-bg: #0a0a0f;
-  --color-panel: #13131c;
-  --color-panel2: #1b1b28;
-  --color-line: #262636;
-  --color-accent: #f43f5e;
-  --color-accent2: #fb923c;
+  --color-bg: #0a0a0c;
+  --color-panel: #141417;
+  --color-panel2: #1b1b1f;
+  --color-line: #26262c;
+  --color-accent: #ff9000;
+  --color-accent2: #ff2d6b;
 }
 
 html {
@@ -14,8 +17,10 @@ html {
 }
 
 body {
-  background: var(--color-bg);
-  color: #e8e8f0;
+  background:
+    radial-gradient(90% 50% at 50% 0%, rgba(255, 144, 0, 0.07), transparent 65%),
+    var(--color-bg);
+  color: #ececf1;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,10 +29,61 @@ body {
   color: #fff;
 }
 
+/* Slim dark scrollbar — small detail that reads "professional" */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e36 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2e2e36;
+  border-radius: 8px;
+}
+
+/* Hero / poster fallback: charcoal with orange + hot pink glow */
 .poster-fade {
   background:
-    radial-gradient(120% 90% at 20% 10%, rgba(244, 63, 94, 0.5), transparent 60%),
-    radial-gradient(120% 90% at 80% 30%, rgba(251, 146, 60, 0.45), transparent 60%),
-    radial-gradient(140% 110% at 50% 100%, rgba(88, 28, 135, 0.75), transparent 70%),
-    linear-gradient(160deg, #1b1b28, #0a0a0f);
+    radial-gradient(120% 90% at 20% 10%, rgba(255, 144, 0, 0.4), transparent 60%),
+    radial-gradient(120% 90% at 80% 30%, rgba(255, 45, 107, 0.25), transparent 60%),
+    radial-gradient(140% 110% at 50% 100%, rgba(70, 30, 0, 0.85), transparent 70%),
+    linear-gradient(160deg, #1b1b1f, #0a0a0c);
+}
+
+/* 18+ badge chip used in header/footer */
+.chip-18 {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+}
+
+/* Age gate overlay */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 5, 6, 0.92);
+  backdrop-filter: blur(10px);
+}
+.age-gate-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 14px;
+  background: var(--color-panel);
+  padding: 28px 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
 }

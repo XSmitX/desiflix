@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SeriesView } from "@/components/CatalogViews";
-import { SERIES_NAMES, seriesSlug, seriesFromSlug, bySeries } from "@/lib/catalog";
+import { SERIES_NAMES, seriesSlug, seriesFromSlug, bySeries, PER_PAGE } from "@/lib/catalog";
 import { OtherSeries } from "@/app/series/[slug]/page";
+import { bilingual, buildKeywords, bilingualDesc, hiName, SERIES_HI, hreflangAlternates } from "@/lib/seo";
 
-const PER_PAGE = 60;
+// Fully prerendered with a synchronous catalog lookup: opt out of the
+// instant-shell Suspense requirement for `params`.
+export const instant = false;
+
 type Params = { slug: string; page: string };
 
 export function generateStaticParams(): Params[] {
@@ -22,10 +26,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const current = Number(page) || 0;
   const pages = Math.max(1, Math.ceil(eps.length / PER_PAGE));
   if (current < 2 || current > pages) notFound();
+  const hi = hiName(name, SERIES_HI);
   return {
-    title: `${name} – All ${eps.length} Episodes Free in HD – Page ${current}`,
-    description: `Watch every ${name} episode free in HD on DesiFlix. ${eps.length} episodes. Page ${current} of ${pages}.`,
-    alternates: { canonical: `/series/${slug}/${current}` },
+    title: `${bilingual(name, SERIES_HI)} – All ${eps.length} Episodes Free in HD – Page ${current} | हिंदी वेब सीरीज`,
+    description: bilingualDesc(
+      `Watch every ${name} episode free in HD on DesiFlix. ${eps.length} episodes. Page ${current} of ${pages}.`,
+      `${hi} के एपिसोड — पेज ${current}, मुफ्त HD में देखें।`
+    ),
+    keywords: buildKeywords([name, hi, `${name} episodes`, "hindi web series"]),
+    alternates: { canonical: `/series/${slug}/${current}`, ...hreflangAlternates(`/series/${slug}/${current}`) },
   };
 }
 

@@ -5,6 +5,11 @@ import VideoCard from "@/components/VideoCard";
 import VideoPlayer from "@/components/VideoPlayer";
 import { getVideo, related, CATALOG, seriesSlug, seriesFromSlug, bySeries } from "@/lib/catalog";
 import { formatViews, formatDate, formatBytes, SITE_URL } from "@/lib/format";
+import { bilingual, buildKeywords, bilingualDesc, hiName, SERIES_HI, hreflangAlternates } from "@/lib/seo";
+
+// Fully prerendered (generateStaticParams) with a synchronous catalog lookup,
+// so we opt out of the instant-shell Suspense requirement for `params`.
+export const instant = false;
 
 type Params = { slug: string };
 
@@ -17,12 +22,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const v = getVideo(slug);
   if (!v) notFound();
   const url = `${SITE_URL()}/video/${v.slug}`;
+  const hiSeries = hiName(v.series, SERIES_HI);
   return {
-    title: `Watch ${v.title} (${v.series}) – HD`,
-    description: `Stream ${v.title} from ${v.series} free in HD. ${v.categories.join(", ")} • ${formatViews(v.views)} views • Published ${formatDate(v.published)}. DesiFlix – ${CATALOG.length.toLocaleString()}+ desi videos free.`,
-    alternates: { canonical: `/video/${v.slug}` },
+    title: `Watch ${v.title} (${v.series}) Free HD Online | ${hiSeries} हिंदी वेब सीरीज`,
+    description: bilingualDesc(
+      `Stream ${v.title} from ${v.series} free in HD. ${v.categories.join(", ")} • ${formatViews(v.views)} views. DesiFlix – ${CATALOG.length.toLocaleString()}+ desi hot web series episodes free.`,
+      `${hiSeries} की यह कहानी मुफ़्त HD में देखें — बिना रजिस्ट्रेशन, सीधा ब्राउज़र पर।`
+    ),
+    keywords: buildKeywords([v.title, v.series, hiSeries, ...v.categories, `${v.series} episodes`]),
+    alternates: { canonical: `/video/${v.slug}`, ...hreflangAlternates(`/video/${v.slug}`) },
     openGraph: {
-      title: v.title,
+      title: `${v.title} — ${v.series} HD`,
       description: `${v.series} • ${v.categories.join(", ")} • HD streaming on DesiFlix`,
       url,
       type: "video.other",
@@ -48,11 +58,18 @@ export default async function WatchPage({ params }: { params: Promise<Params> })
   const next = inSeries[idx + 1];
   const url = `${SITE_URL()}/video/${v.slug}`;
 
+  const hiSeries = hiName(v.series, SERIES_HI);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: v.title,
-    description: `Stream ${v.title} from ${v.series} free in HD on DesiFlix. Categories: ${v.categories.join(", ")}.`,
+    alternateName: `${hiSeries} — ${v.title}`,
+    inLanguage: "hi-IN",
+    description: bilingualDesc(
+      `Stream ${v.title} from ${v.series} free in HD on DesiFlix. Categories: ${v.categories.join(", ")}.`,
+      `${hiSeries} सीरीज का यह एपिसोड मुफ़्त HD में देखें।`
+    ),
+    keywords: [v.series, hiSeries, ...v.categories, "hindi web series"].join(", "),
     thumbnailUrl: [`${SITE_URL()}/opengraph-image`],
     uploadDate: v.published,
     contentUrl: src,
@@ -72,7 +89,7 @@ export default async function WatchPage({ params }: { params: Promise<Params> })
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL() },
       { "@type": "ListItem", position: 2, name: "Videos", item: `${SITE_URL()}/videos` },
-      { "@type": "ListItem", position: 3, name: v.series, item: `${SITE_URL()}/series/${seriesSlug(v.series)}` },
+      { "@type": "ListItem", position: 3, name: bilingual(v.series, SERIES_HI), item: `${SITE_URL()}/series/${seriesSlug(v.series)}` },
       { "@type": "ListItem", position: 4, name: v.title, item: url },
     ],
   };
@@ -116,6 +133,24 @@ export default async function WatchPage({ params }: { params: Promise<Params> })
               series ({inSeries.length} episodes), this {v.categories.join(" / ").toLowerCase()} title is one of{" "}
               {CATALOG.length.toLocaleString()}+ free desi videos streaming on DesiFlix — no signup, no download, straight in your browser.
             </p>
+            <p className="mt-2">
+              {hiSeries} सीरीज का यह एपिसोड <strong className="text-white/85">{v.title}</strong> देसीफ्लिक्स पर मुफ़्त HD में देखें — बिना रजिस्ट्रेशन, बिना डाउनलोड।
+            </p>
+          </div>
+
+          <div className="mt-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-panel)] p-3">
+            <span className="text-xs font-bold uppercase tracking-wide text-white/40">Related searches • संबंधित खोजें</span>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {buildKeywords([v.title, v.series, hiSeries, ...v.categories]).map((k) => (
+                <Link
+                  key={k}
+                  href={`/search?q=${encodeURIComponent(k)}`}
+                  className="rounded-full border border-[var(--color-line)] px-2.5 py-0.5 text-[11px] text-white/55 hover:border-[var(--color-accent)] hover:text-white"
+                >
+                  {k}
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-panel)] p-3 text-sm">

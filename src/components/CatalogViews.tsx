@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
 import VideoCard from "@/components/VideoCard";
 import Pagination from "@/components/Pagination";
-import { CATALOG, paginate, newest, bySeries, byCategory, seriesFromSlug, categoryFromSlug } from "@/lib/catalog";
+import { CATALOG, paginate, newest, bySeries, byCategory, seriesFromSlug, categoryFromSlug, PER_PAGE } from "@/lib/catalog";
 import { formatViews } from "@/lib/format";
-
-const PER_PAGE = 60;
 
 export function VideosView({ current }: { current: number }) {
   const sorted = [...CATALOG].sort((a, b) => b.views - a.views);

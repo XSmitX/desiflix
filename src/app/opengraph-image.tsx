@@ -15,18 +15,18 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0a0a0f 0%, #2a1030 55%, #0a0a0f 100%)",
+          background: "linear-gradient(135deg, #0a0a0c 0%, #1a0e06 55%, #0a0a0c 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div style={{ width: 96, height: 96, borderRadius: 20, background: "#f43f5e", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 56, fontWeight: 900 }}>
+          <div style={{ width: 96, height: 96, borderRadius: 20, background: "#ff9000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 56, fontWeight: 900 }}>
             <div style={{ display: "flex" }}>D</div>
           </div>
           <div style={{ display: "flex", fontSize: 88, fontWeight: 900 }}>
             <div style={{ display: "flex" }}>Desi</div>
-            <div style={{ display: "flex", color: "#f43f5e" }}>Flix</div>
+            <div style={{ display: "flex", color: "#ff2d6b" }}>Flix</div>
           </div>
         </div>
         <div style={{ marginTop: 40, display: "flex", fontSize: 40, fontWeight: 700, color: "rgba(255,255,255,0.9)" }}>

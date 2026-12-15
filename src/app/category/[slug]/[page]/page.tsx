@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryView } from "@/components/CatalogViews";
-import { CATEGORY_LIST, categorySlug, categoryFromSlug, byCategory } from "@/lib/catalog";
+import { CATEGORY_LIST, categorySlug, categoryFromSlug, byCategory, PER_PAGE } from "@/lib/catalog";
+import { bilingual, buildKeywords, bilingualDesc, hiName, CATEGORY_HI, hreflangAlternates } from "@/lib/seo";
 
-const PER_PAGE = 60;
+// Fully prerendered with a synchronous catalog lookup: opt out of the
+// instant-shell Suspense requirement for `params`.
+export const instant = false;
+
 type Params = { slug: string; page: string };
 
 export function generateStaticParams(): Params[] {
@@ -21,10 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const current = Number(page) || 0;
   const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
   if (current < 2 || current > pages) notFound();
+  const hi = hiName(name, CATEGORY_HI);
   return {
-    title: `${name} Videos – ${items.length} Free HD Desi ${name} Titles – Page ${current}`,
-    description: `Watch ${items.length} free ${name.toLowerCase()} desi videos in HD on DesiFlix. Page ${current} of ${pages}.`,
-    alternates: { canonical: `/category/${slug}/${current}` },
+    title: `${bilingual(name, CATEGORY_HI)} Videos – Page ${current} | ${hi} वीडियो`,
+    description: bilingualDesc(
+      `Watch ${items.length} free ${name.toLowerCase()} desi videos in HD on DesiFlix. Page ${current} of ${pages}.`,
+      `${hi} वीडियो पेज ${current} — मुफ्त HD स्ट्रीमिंग।`
+    ),
+    keywords: buildKeywords([name, hi, `${name} videos`, `${hi} वीडियो`]),
+    alternates: { canonical: `/category/${slug}/${current}`, ...hreflangAlternates(`/category/${slug}/${current}`) },
   };
 }
 

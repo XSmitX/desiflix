@@ -43,18 +43,22 @@ export default function VideoPlayer({ src, videoId }: { src: string; videoId: nu
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-black">
-      <video
-        key={attempt}
-        ref={videoRef}
-        controls
-        preload="metadata"
-        playsInline
-        className="aspect-video w-full bg-black"
-        src={streamUrl}
-        onError={() => setFailed(true)}
-      >
-        Your browser does not support HTML5 video.
-      </video>
+      {/* Fixed 16:9 stage; the video letterboxes (object-contain) instead of
+          stretching to the box, so non-16:9 sources keep their proportions. */}
+      <div className="relative aspect-video w-full">
+        <video
+          key={attempt}
+          ref={videoRef}
+          controls
+          preload="metadata"
+          playsInline
+          className="absolute inset-0 h-full w-full bg-black object-contain"
+          src={streamUrl}
+          onError={() => setFailed(true)}
+        >
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
     </div>
   );
 }

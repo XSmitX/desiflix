@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewestView } from "@/components/CatalogViews";
-import { CATALOG } from "@/lib/catalog";
+import { CATALOG, PER_PAGE } from "@/lib/catalog";
+import { buildKeywords, bilingualDesc, hreflangAlternates } from "@/lib/seo";
 
-const PER_PAGE = 60;
+// Fully prerendered with a synchronous catalog lookup: opt out of the
+// instant-shell Suspense requirement for `params`.
+export const instant = false;
+
 type Params = { page: string };
 
 export function generateStaticParams(): Params[] {
@@ -17,9 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const pages = Math.ceil(CATALOG.length / PER_PAGE);
   if (current < 2 || current > pages) notFound();
   return {
-    title: `Newest Videos – Page ${current} of ${pages}`,
-    description: "The latest desi short films and episodes on DesiFlix, newest first.",
-    alternates: { canonical: `/newest/${current}` },
+    title: `Newest Videos – Page ${current} of ${pages} | नए एपिसोड`,
+    description: bilingualDesc(
+      "The latest desi short films and episodes on DesiFlix, newest first.",
+      "नए हिंदी एपिसोड — मुफ्त HD स्ट्रीमिंग।"
+    ),
+    keywords: buildKeywords(["new desi episodes", "naya episode"]),
+    alternates: { canonical: `/newest/${current}`, ...hreflangAlternates(`/newest/${current}`) },
   };
 }
 

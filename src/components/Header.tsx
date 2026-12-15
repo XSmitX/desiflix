@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CATALOG, CATEGORY_LIST, SERIES_NAMES, categorySlug, seriesSlug } from "@/lib/catalog";
+import { bilingual, CATEGORY_HI, SERIES_HI } from "@/lib/seo";
 
 export default function Header() {
   return (
@@ -8,8 +9,9 @@ export default function Header() {
         <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-[var(--color-accent)] text-sm text-white">D</span>
           <span>
-            Desi<span className="text-[var(--color-accent)]">Flix</span>
+            Desi<span className="text-[var(--color-accent2)]">Flix</span>
           </span>
+          <span className="chip-18 ml-1">18+</span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm text-white/70 md:flex">
           <Link className="rounded px-2.5 py-1.5 hover:bg-white/5 hover:text-white" href="/videos">Videos</Link>
@@ -48,11 +50,23 @@ export function Footer() {
     <footer className="mt-16 border-t border-[var(--color-line)] bg-[var(--color-panel)]">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <div className="text-lg font-extrabold">
-            Desi<span className="text-[var(--color-accent)]">Flix</span>
+          <div className="flex items-center gap-2 text-lg font-extrabold">
+            Desi<span className="text-[var(--color-accent2)]">Flix</span>
+            <span className="chip-18">18+</span>
           </div>
           <p className="mt-2 text-sm text-white/50">
             Stream {CATALOG.length.toLocaleString()}+ desi short films and episodes free. FHD playback, updated weekly.
+            Restricted to adults — 18+ only.
+          </p>
+          <p className="mt-3 text-[11px] leading-relaxed text-white/35">
+            This website contains age-restricted materials. All models are 18 years of age or older. By using this site
+            you confirm you are of legal age in your jurisdiction. Protect minors: use parental control software on
+            shared devices.
+          </p>
+          <p className="mt-3 text-[11px] leading-relaxed text-white/45">
+            DesiFlix is a free streaming site for desi hot web series, hindi short films and new episodes — watch online
+            in HD without registration. देसीफ्लिक्स: मुफ़्त हिंदी हॉट वेब सीरीज, देसी शॉर्ट फिल्म और नए एपिसोड — बिना
+            रजिस्ट्रेशन HD में देखें। Bhabhi series, gaon ki kahani, raat ki kahani और भी बहुत कुछ।
           </p>
         </div>
         <div>
@@ -68,7 +82,7 @@ export function Footer() {
           <h4 className="text-sm font-bold text-white/80">Top categories</h4>
           <ul className="mt-2 space-y-1.5 text-sm text-white/50">
             {CATEGORY_LIST.slice(0, 5).map((c) => (
-              <li key={c}><Link className="hover:text-white" href={`/category/${categorySlug(c)}`}>{c}</Link></li>
+              <li key={c}><Link className="hover:text-white" href={`/category/${categorySlug(c)}`}>{bilingual(c, CATEGORY_HI)}</Link></li>
             ))}
           </ul>
         </div>
@@ -76,7 +90,7 @@ export function Footer() {
           <h4 className="text-sm font-bold text-white/80">Popular series</h4>
           <ul className="mt-2 space-y-1.5 text-sm text-white/50">
             {SERIES_NAMES.slice(0, 5).map((s) => (
-              <li key={s}><Link className="hover:text-white" href={`/series/${seriesSlug(s)}`}>{s}</Link></li>
+              <li key={s}><Link className="hover:text-white" href={`/series/${seriesSlug(s)}`}>{bilingual(s, SERIES_HI)}</Link></li>
             ))}
           </ul>
         </div>

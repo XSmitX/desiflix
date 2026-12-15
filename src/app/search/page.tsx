@@ -3,10 +3,14 @@ import { Suspense } from "react";
 import VideoCard from "@/components/VideoCard";
 import { searchVideos } from "@/lib/catalog";
 import { formatViews } from "@/lib/format";
+import { bilingualDesc } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Search Desi Videos",
-  description: "Search 2,500+ desi short films, series episodes and stories by title, series, category or video ID.",
+  title: "Search Desi Videos | हिंदी वीडियो खोजें",
+  description: bilingualDesc(
+    "Search 2,500+ desi short films, series episodes and stories by title, series, category or video ID.",
+    "देसीफ्लिक्स पर 2,500+ वीडियो खोजें — शीर्षक, सीरीज या कैटेगरी से।"
+  ),
   alternates: { canonical: "/search" },
   robots: { index: false, follow: true },
 };

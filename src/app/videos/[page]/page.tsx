@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { VideosView } from "@/components/CatalogViews";
-import { CATALOG } from "@/lib/catalog";
+import { CATALOG, PER_PAGE } from "@/lib/catalog";
+import { buildKeywords, bilingualDesc, hreflangAlternates } from "@/lib/seo";
 
-const PER_PAGE = 60;
+// Fully prerendered with a synchronous catalog lookup: opt out of the
+// instant-shell Suspense requirement for `params`.
+export const instant = false;
+
 type Params = { page: string };
 
 export function generateStaticParams(): Params[] {
@@ -17,9 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const pages = Math.ceil(CATALOG.length / PER_PAGE);
   if (current < 2 || current > pages) notFound();
   return {
-    title: `All Videos – Page ${current} of ${pages}`,
-    description: "Browse the complete DesiFlix catalog: 2,543 desi short films, web series episodes and stories streaming free in HD.",
-    alternates: { canonical: `/videos/${current}` },
+    title: `All Videos – Page ${current} of ${pages} | हिंदी वेब सीरीज`,
+    description: bilingualDesc(
+      "Browse the complete DesiFlix catalog: 2,543 desi hot web series episodes and short films streaming free in HD.",
+      "पूरी लाइब्रेरी ब्राउज़ करें — मुफ्त हिंदी वेब सीरीज HD में।"
+    ),
+    keywords: buildKeywords(["desi videos", "hindi web series"]),
+    alternates: { canonical: `/videos/${current}`, ...hreflangAlternates(`/videos/${current}`) },
   };
 }
 

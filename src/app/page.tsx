@@ -1,14 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import VideoCard from "@/components/VideoCard";
+import HeroCard from "@/components/HeroCard";
 import { CATALOG, byCategory, seriesSlug, categorySlug, SERIES_NAMES, CATEGORY_LIST } from "@/lib/catalog";
 import { formatViews, formatDate, SITE_URL } from "@/lib/format";
+import { bilingual, buildKeywords, bilingualDesc, CATEGORY_HI, SERIES_HI, hreflangAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "DesiFlix – Watch 2,500+ Desi Short Films & Web Series Free in HD",
-  description:
-    "Stream the full DesiFlix library free: 2,543 desi short films and episodes across romance, drama, thriller and more. HD playback, no signup, updated weekly.",
-  alternates: { canonical: "/" },
+  title: "DesiFlix – Watch 2,500+ Desi Hot Web Series Free in HD | मुफ़्त हिंदी वेब सीरीज",
+  description: bilingualDesc(
+    "Stream the full DesiFlix library free: 2,543 desi hot web series episodes and short films across romance, drama, thriller and more. HD playback, no signup, updated weekly.",
+    "देसीफ्लिक्स पर 2,543+ मुफ़्त हिंदी हॉट वेब सीरीज और शॉर्ट फिल्में HD में — रोमांस, ड्रामा, थ्रिलर, बिना रजिस्ट्रेशन।"
+  ),
+  keywords: buildKeywords(["desiflix", "desi web series", "हिंदी वेब सीरीज"]),
+  alternates: { canonical: "/", ...hreflangAlternates("/") },
 };
 
 export default function HomePage() {
@@ -20,6 +25,9 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "DesiFlix",
+    alternateName: ["देसीफ्लिक्स", "DesiFlix हिंदी वेब सीरीज"],
+    inLanguage: ["en-IN", "hi-IN"],
+    description: "Free desi hot web series and short films in HD — मुफ़्त हिंदी वेब सीरीज",
     url: SITE_URL(),
     potentialAction: {
       "@type": "SearchAction",
@@ -35,11 +43,16 @@ export default function HomePage() {
       <section className="border-b border-[var(--color-line)] bg-[var(--color-panel)]">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:grid-cols-[1.2fr_1fr] md:py-14">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">Featured today</p>
-            <h1 className="mt-2 text-3xl font-extrabold leading-tight md:text-5xl">{hero.title}</h1>
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">Featured today • आज की फ़ीचर</p>
+            <h1 className="mt-2 text-3xl font-extrabold leading-tight md:text-5xl">
+              {hero.title}
+              <span className="mt-2 block text-base font-semibold text-white/55 md:text-lg">
+                Watch Free Desi Hot Web Series — मुफ़्त हिंदी हॉट वेब सीरीज
+              </span>
+            </h1>
             <p className="mt-3 max-w-xl text-sm text-white/60 md:text-base">
               {hero.series} • {formatViews(hero.views)} views • {formatDate(hero.published)} — Stream {CATALOG.length.toLocaleString()}+
-              desi short films and episodes in HD, free, no signup.
+              desi short films and episodes in HD, free, no signup. {CATALOG.length.toLocaleString()}+ मुफ़्त हिंदी वेब सीरीज एपिसोड HD में।
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href={`/video/${hero.slug}`} className="rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--color-accent)]/85">
@@ -50,12 +63,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <Link href={`/video/${hero.slug}`} prefetch={false} className="poster-fade relative block aspect-video overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/15 text-2xl backdrop-blur">▶</span>
-            </div>
-            <span className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-1 text-xs font-bold">#{hero.id} • Trending #1</span>
-          </Link>
+          <HeroCard hero={hero} />
         </div>
       </section>
 
@@ -71,19 +79,19 @@ export default function HomePage() {
 
       {/* Categories */}
       <section className="mx-auto max-w-7xl px-4 py-8">
-        <h2 className="text-xl font-bold">Browse by category</h2>
+        <h2 className="text-xl font-bold">Browse by category • कैटेगरी</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {CATEGORY_LIST.map((c) => (
             <Link key={c} href={`/category/${categorySlug(c)}`} className="rounded-full border border-[var(--color-line)] bg-[var(--color-panel)] px-4 py-2 text-sm font-semibold text-white/80 hover:border-[var(--color-accent)] hover:text-white">
-              {c} <span className="text-white/40">{byCategory(c).length}</span>
+              {bilingual(c, CATEGORY_HI)} <span className="text-white/40">{byCategory(c).length}</span>
             </Link>
           ))}
         </div>
-        <h2 className="mt-8 text-xl font-bold">Popular series</h2>
+        <h2 className="mt-8 text-xl font-bold">Popular series • हिंदी वेब सीरीज</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {SERIES_NAMES.map((s) => (
             <Link key={s} href={`/series/${seriesSlug(s)}`} className="rounded-full border border-[var(--color-line)] bg-[var(--color-panel2)] px-4 py-2 text-sm text-white/75 hover:border-[var(--color-accent2)] hover:text-white">
-              {s}
+              {bilingual(s, SERIES_HI)}
             </Link>
           ))}
         </div>

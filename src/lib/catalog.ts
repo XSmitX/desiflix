@@ -67,6 +67,10 @@ export function paginate<T>(items: T[], page: number, perPage: number): { items:
   };
 }
 
+/** Site-wide listing page size — every listing view, [page] route and the
+ *  middleware slug validator MUST use this single constant (user-set: 40). */
+export const PER_PAGE = 40;
+
 export function related(v: Video, count = 12): Video[] {
   const scored = CATALOG.filter((o) => o.id !== v.id).map((o) => {
     let s = 0;

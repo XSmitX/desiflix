@@ -1,7 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { CATALOG, SERIES_NAMES, seriesSlug, CATEGORY_LIST, categorySlug } from "@/lib/catalog";
-
-const PER_PAGE = 60;
+import { CATALOG, SERIES_NAMES, seriesSlug, CATEGORY_LIST, categorySlug, PER_PAGE } from "@/lib/catalog";
 
 const videoSlugs = new Set(CATALOG.map((v) => v.slug));
 const seriesSlugs = new Set(SERIES_NAMES.map(seriesSlug));
